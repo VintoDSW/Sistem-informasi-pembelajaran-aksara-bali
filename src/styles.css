@@ -1,0 +1,206 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-marron: var(--marron);
+  --color-ink: var(--ink);
+  --color-cream: var(--cream);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.97 0.02 80);
+  --foreground: oklch(0.22 0.04 40);
+  --card: oklch(0.99 0.015 85);
+  --card-foreground: oklch(0.22 0.04 40);
+  --primary: oklch(0.42 0.15 30);
+  --primary-foreground: oklch(0.97 0.02 85);
+  --secondary: oklch(0.92 0.04 80);
+  --secondary-foreground: oklch(0.28 0.06 35);
+  --muted: oklch(0.93 0.025 80);
+  --muted-foreground: oklch(0.48 0.04 45);
+  --accent: oklch(0.72 0.15 65);
+  --accent-foreground: oklch(0.22 0.04 40);
+  --gold: oklch(0.75 0.14 75);
+  --marron: oklch(0.38 0.16 28);
+  --ink: oklch(0.2 0.03 40);
+  --cream: oklch(0.97 0.025 85);
+  --border: oklch(0.82 0.05 70);
+  --ring: oklch(0.42 0.15 30);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Balinese cultural background — patra punggel ornament with authentic pattern */
+@utility bali-bg {
+  position: relative;
+  background-color: var(--color-background);
+  background-image:
+    /* Top-left warm glow — evokes golden temple lighting */
+    radial-gradient(ellipse at 8% 5%, color-mix(in oklab, var(--gold) 35%, transparent), transparent 40%),
+    /* Bottom-right deep maroon glow — like twilight on Pura */
+    radial-gradient(ellipse at 92% 92%, color-mix(in oklab, var(--marron) 25%, transparent), transparent 45%),
+    /* Center subtle warmth — ambient candle-like glow */
+    radial-gradient(ellipse at 50% 50%, color-mix(in oklab, var(--gold) 12%, transparent), transparent 65%),
+    /* Top-right accent — balanced atmospheric lighting */
+    radial-gradient(ellipse at 85% 10%, color-mix(in oklab, var(--gold) 18%, transparent), transparent 35%),
+    /* Bottom-left accent */
+    radial-gradient(ellipse at 10% 90%, color-mix(in oklab, var(--marron) 15%, transparent), transparent 40%);
+  background-size: auto;
+  background-attachment: fixed;
+}
+
+/* Authentic Balinese pattern overlay + decorative corners (pseudo-elements need @layer) */
+@layer components {
+  .bali-bg::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("./assets/bali-pattern.jpg");
+    background-size: 500px 500px;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+  }
+
+  /* Decorative corner SVG ornaments — Pura gate inspired */
+  .bali-bg::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      /* Top-left corner ornament — stylized Karang Boma */
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><g fill='none' stroke='%23732b17' stroke-width='0.8' opacity='0.18' stroke-linecap='round'><path d='M0 0 C 40 20 60 60 50 100 C 40 80 20 60 0 50 Z'/><path d='M0 0 C 20 40 60 60 100 50 C 80 40 60 20 50 0 Z'/><circle cx='45' cy='45' r='12' stroke-width='0.6'/><circle cx='45' cy='45' r='6' fill='%23a05a2c' fill-opacity='0.08'/><path d='M20 0 C 35 15 45 40 40 65' stroke-width='0.5'/><path d='M0 20 C 15 35 40 45 65 40' stroke-width='0.5'/><path d='M10 10 C 25 8 35 18 30 32 C 22 28 12 25 10 10 Z' fill='%23732b17' fill-opacity='0.04'/></g></svg>"),
+      /* Top-right corner ornament — mirrored */
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><g fill='none' stroke='%23732b17' stroke-width='0.8' opacity='0.18' stroke-linecap='round' transform='translate(300,0) scale(-1,1)'><path d='M0 0 C 40 20 60 60 50 100 C 40 80 20 60 0 50 Z'/><path d='M0 0 C 20 40 60 60 100 50 C 80 40 60 20 50 0 Z'/><circle cx='45' cy='45' r='12' stroke-width='0.6'/><circle cx='45' cy='45' r='6' fill='%23a05a2c' fill-opacity='0.08'/><path d='M20 0 C 35 15 45 40 40 65' stroke-width='0.5'/><path d='M0 20 C 15 35 40 45 65 40' stroke-width='0.5'/></g></svg>"),
+      /* Subtle center mandala — inspired by Padmasana */
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><g fill='none' stroke='%238a3a1c' stroke-width='0.6' opacity='0.08'><circle cx='200' cy='200' r='80'/><circle cx='200' cy='200' r='60'/><circle cx='200' cy='200' r='40'/><path d='M200 120 C 230 160 230 240 200 280 C 170 240 170 160 200 120 Z'/><path d='M120 200 C 160 170 240 170 280 200 C 240 230 160 230 120 200 Z'/><path d='M148 148 C 172 132 228 132 252 148 C 268 172 268 228 252 252 C 228 268 172 268 148 252 C 132 228 132 172 148 148 Z'/></g></svg>"),
+      /* Floating small diamond pattern — like songket weaving */
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%238a3a1c' stroke-width='0.4' opacity='0.10'><path d='M40 8 L46 34 L72 40 L46 46 L40 72 L34 46 L8 40 L34 34 Z'/><circle cx='40' cy='40' r='3'/></g></svg>");
+    background-size: 300px 300px, 300px 300px, 600px 600px, 80px 80px;
+    background-position: top left, top right, center center, top left;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-attachment: fixed;
+  }
+
+  .bali-bg > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@utility bali-divider {
+  height: 24px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='24' viewBox='0 0 80 24'><g fill='none' stroke='%238a3a1c' stroke-width='1.2'><path d='M0 12 L80 12'/><circle cx='40' cy='12' r='4'/><path d='M40 4 L44 12 L40 20 L36 12 Z'/><circle cx='10' cy='12' r='2'/><circle cx='70' cy='12' r='2'/></g></svg>");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.55;
+}
+
+@utility card-ornate {
+  background: color-mix(in oklab, var(--card) 92%, transparent);
+  border: 1px solid color-mix(in oklab, var(--marron) 25%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--gold) 30%, transparent) inset,
+    0 10px 30px -18px color-mix(in oklab, var(--marron) 40%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, var(--marron), color-mix(in oklab, var(--marron) 70%, var(--gold)));
+  color: var(--primary-foreground);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px -10px color-mix(in oklab, var(--marron) 60%, transparent);
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px -10px color-mix(in oklab, var(--marron) 70%, transparent);
+  }
+}
+
+@utility btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid color-mix(in oklab, var(--marron) 60%, transparent);
+  color: var(--marron);
+  font-weight: 600;
+  transition: background 0.2s ease;
+  &:hover {
+    background: color-mix(in oklab, var(--gold) 20%, transparent);
+  }
+}
+
+@utility aksara-tile {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--cream) 90%, transparent);
+  border: 1px solid color-mix(in oklab, var(--marron) 20%, transparent);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  &:hover {
+    background: color-mix(in oklab, var(--gold) 25%, var(--cream));
+    transform: translateY(-2px);
+    border-color: var(--marron);
+  }
+}
