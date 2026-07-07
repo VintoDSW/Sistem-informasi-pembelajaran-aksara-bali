@@ -19,16 +19,19 @@ const features = [
     title: "Basa Bali",
     desc: "Belajar unggah-ungguh basa: Alus, Madya, dan Kasar dengan contoh percakapan sehari-hari.",
     icon: "ᬩ",
+    link: "/basa-bali",
   },
   {
     title: "Aksara Bali",
     desc: "Kenali 18 aksara wianjana dan 14 aksara suara lengkap dengan cara penulisannya.",
     icon: "ᬳ",
+    link: "/aksara",
   },
   {
     title: "Budaya & Sastra",
     desc: "Menjelajahi geguritan, kekawin, dan cerita rakyat Bali yang penuh kearifan lokal.",
     icon: "ᬓ",
+    link: "/tentang",
   },
 ];
 
@@ -133,9 +136,9 @@ function Index() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {f.desc}
               </p>
-              <div className="mt-6 text-sm font-semibold text-marron">
+              <Link to={f.link} className="mt-6 inline-block text-sm font-semibold text-marron hover:underline">
                 Pelajari →
-              </div>
+              </Link>
             </article>
           ))}
         </div>

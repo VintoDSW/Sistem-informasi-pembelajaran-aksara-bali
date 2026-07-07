@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TentangRouteImport } from './routes/tentang'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PelajaranRouteImport } from './routes/pelajaran'
+import { Route as BasaBaliRouteImport } from './routes/basa-bali'
 import { Route as AksaraRouteImport } from './routes/aksara'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -30,6 +31,11 @@ const PelajaranRoute = PelajaranRouteImport.update({
   path: '/pelajaran',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BasaBaliRoute = BasaBaliRouteImport.update({
+  id: '/basa-bali',
+  path: '/basa-bali',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AksaraRoute = AksaraRouteImport.update({
   id: '/aksara',
   path: '/aksara',
@@ -44,6 +50,7 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aksara': typeof AksaraRoute
+  '/basa-bali': typeof BasaBaliRoute
   '/pelajaran': typeof PelajaranRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tentang': typeof TentangRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aksara': typeof AksaraRoute
+  '/basa-bali': typeof BasaBaliRoute
   '/pelajaran': typeof PelajaranRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tentang': typeof TentangRoute
@@ -59,21 +67,32 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aksara': typeof AksaraRoute
+  '/basa-bali': typeof BasaBaliRoute
   '/pelajaran': typeof PelajaranRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tentang': typeof TentangRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/aksara' | '/pelajaran' | '/sitemap.xml' | '/tentang'
+  fullPaths:
+    '/' | '/aksara' | '/basa-bali' | '/pelajaran' | '/sitemap.xml' | '/tentang'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/aksara' | '/pelajaran' | '/sitemap.xml' | '/tentang'
-  id: '__root__' | '/' | '/aksara' | '/pelajaran' | '/sitemap.xml' | '/tentang'
+  to:
+    '/' | '/aksara' | '/basa-bali' | '/pelajaran' | '/sitemap.xml' | '/tentang'
+  id:
+    | '__root__'
+    | '/'
+    | '/aksara'
+    | '/basa-bali'
+    | '/pelajaran'
+    | '/sitemap.xml'
+    | '/tentang'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AksaraRoute: typeof AksaraRoute
+  BasaBaliRoute: typeof BasaBaliRoute
   PelajaranRoute: typeof PelajaranRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TentangRoute: typeof TentangRoute
@@ -102,6 +121,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PelajaranRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/basa-bali': {
+      id: '/basa-bali'
+      path: '/basa-bali'
+      fullPath: '/basa-bali'
+      preLoaderRoute: typeof BasaBaliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/aksara': {
       id: '/aksara'
       path: '/aksara'
@@ -122,6 +148,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AksaraRoute: AksaraRoute,
+  BasaBaliRoute: BasaBaliRoute,
   PelajaranRoute: PelajaranRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TentangRoute: TentangRoute,

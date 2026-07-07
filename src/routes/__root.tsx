@@ -130,6 +130,7 @@ function Navbar() {
         <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
           <Link to="/" className="hover:text-marron">Beranda</Link>
           <Link to="/pelajaran" className="hover:text-marron">Pelajaran</Link>
+          <Link to="/basa-bali" className="hover:text-marron">Basa Bali</Link>
           <Link to="/aksara" className="hover:text-marron">Aksara</Link>
           <Link to="/tentang" className="hover:text-marron">Tentang</Link>
         </nav>
@@ -161,6 +162,7 @@ function Footer() {
           </div>
           <ul className="space-y-2 text-sm">
             <li><Link to="/pelajaran" className="hover:text-marron">Pelajaran</Link></li>
+            <li><Link to="/basa-bali" className="hover:text-marron">Basa Bali</Link></li>
             <li><Link to="/aksara" className="hover:text-marron">Aksara Bali</Link></li>
             <li><Link to="/tentang" className="hover:text-marron">Tentang Kami</Link></li>
           </ul>
